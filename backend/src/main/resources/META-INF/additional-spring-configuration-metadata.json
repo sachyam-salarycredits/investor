@@ -1,0 +1,12 @@
+{"properties": [
+  {
+    "name": "sip.basic-auth.username.for-test",
+    "type": "java.lang.String",
+    "description": "A description for 'sip.basic-auth.username.for-test'"
+  },
+  {
+    "name": "sip.request.attribute.for-test.type",
+    "type": "java.lang.String",
+    "description": "A description for 'sip.request.attribute.for-test.type'"
+  }
+]}

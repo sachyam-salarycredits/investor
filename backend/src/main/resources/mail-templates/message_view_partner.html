@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <!-- prevent text scaling on mobiles -->
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- make windows phones more responsive -->
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <!-- prevent phone numbers from being recognised (disable if not required) -->
+    <meta content="telephone=no" name="format-detection" />
+    <style type="text/css">
+        #outlook a {
+            padding: 0;
+        }
+        /* Force Outlook to provide a "view in browser" message */
+        .ExternalClass {
+            width: 100%;
+        }
+        /* Forces Outlook.com to display emails at full width */
+        .ExternalClass,
+        .ExternalClass p,
+        .ExternalClass span,
+        .ExternalClass font,
+        .ExternalClass td,
+        .ExternalClass div {
+            line-height: 100%;
+        }
+        /* Forces Outlook.com to display normal line spacing. */
+        body,
+        table,
+        td,
+        a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased !important;
+        }
+        /* Prevent WebKit and Windows mobile changing default text sizes, ensure consitent font smoothing */
+        img {
+            -ms-interpolation-mode: bicubic;
+        }
+        /* Allow smoother rendering of resized image in Internet Explorer */
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+        /* fix Apple blue links */
+        .ios-white-link a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .ios-grey-link a {
+            color: #3a2165;
+            text-decoration: none;
+        }
+        .ios-deepcurrent-link a {
+            color: #3a2165;
+            text-decoration: none;
+        }
+        /* end bug fixes */
+        /* resets */
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+        /* fix image spacing and border issues */
+        table {
+            border-collapse: collapse !important;
+        }
+        /* Media Queries */
+        @media (max-width: 650px) {
+            .width-sm {
+                width: 100% !important;
+                height: auto;
+            }
+            .width-auto {
+                width: auto !important;
+                height: auto;
+            }
+            .d-block {
+                display: block !important;
+            }
+            .fs-20 {
+                font-size: 20px !important;
+                line-height: 25px !important;
+            }
+			
+			.fs-16 {
+                font-size: 16px !important;
+                line-height: 20px !important;
+            }
+            .w-30 {
+                width: 30px !important;
+            }
+            .h-20 {
+                height: 20px !important;
+            }
+            .pb-10 {
+                padding-bottom: 10px !important;
+            }
+            .px-20 {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+			.pb-20{
+			   padding-bottom:20px !important;
+			}
+			.w-res{ width:70px!important; padding-right:5px!important;}
+			.px-10{ padding:20px 10px!important;}
+			.btn-primary{ font-size:16px!important; padding:12px !important;}
+        }
+		.shadow-box{-webkit-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.75);
+-moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.75);
+box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.75);}
+    </style>
+    <title th:text="${title}"></title>
+</head>
+
+<body style="Margin:0; padding:0">
+
+  <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+        <tr>
+		  <td align="center" style="padding: 0 0 0 0;" valign="top">
+		     <table class="width-sm" border="0" cellpadding="0" cellspacing="0" width="650">
+		  <tr>
+		   <td bgcolor="#ffffff" style="background-color: #ffffff; border: solid 1px #DCDCDC;">
+		  <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+		 <tr>
+             <td style="background-color: #96C11F; height: 10px;"></td>
+         </tr>
+		  <tr>
+              <td style="text-align: center;">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+            <tr>
+                <td style=" text-align:left; padding: 5px 5px 5px;">
+                    <img class="width-sm" alt="Monexo" border="0" th:src="@{/img/monexo-logo-partner.png}" width="240" height="auto" style=" width: 70px; height: auto;" />
+                
+                </td>
+            </tr>
+            </table>
+            </td>
+          </tr>
+		
+		  <tr>
+              <td style="padding: 10px 20px 10px; ">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+                <tr>
+                    <td style="border-top: solid 1px #DCDCDC;">
+
+                    </td>
+                </tr>  
+                
+        
+                
+                </table>
+
+            </td>
+          </tr>
+
+          <tr th:if="${accountActive}">
+              <td style="padding: 10px 20px 10px;">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+                    <tr>
+                        <td style="color: #56762A; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 60px; text-align:center; font-size:36px; font-weight:lighter">
+                       Your Account is now Active !
+                        
+                        </td>
+                    </tr>
+					 <tr>
+                        <td style="padding-bottom: 60px; padding-top: 10px; text-align:center;">
+                        <img class="" alt="Monexo" border="0" th:src="@{/img/correct.png}" width="72" height="auto" style=" width: 72px; height: auto;" />
+                        </td>
+                    </tr>
+                    </table>
+            </td>
+          </tr>
+		  <tr th:if="${accountActiveFailed}">
+              <td style="padding: 10px 20px 10px;">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+                    <tr>
+                        <td style="color: red; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:15px; font-weight:lighter">
+                       Your Account is not verified so please try again !
+                        </td>
+                    </tr>
+                    </table>
+            </td>
+          </tr>
+          
+            <tr th:if="${txnFlag}">
+              <td style="padding: 10px 20px 10px;">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+                    <tr>
+                        <td th:if="${status == 'RNF'}"  style="color: black; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				RECORD NOT FOUND
+                        </td>
+                        <td th:if="${status == 'SUCCESS'}" style="color: green; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				Transaction successfully
+                        </td>
+                        <td th:if="${status == 'FAILED'}" style="color: red; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				Transaction failed
+                        </td>
+                        <td th:if="${status == 'ACTIVE'}"  style="color: #8B8000; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				Transaction is  in process, Please wait.
+                        </td>
+                    </tr>
+                    </table>
+            </td>
+          </tr>
+          
+          
+          <tr th:if="${sipTxnFlag}">
+              <td style="padding: 10px 20px 10px;">
+                <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+                    <tr>
+                        <td th:if="${status == 'RNF'}"  style="color: black; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				RECORD NOT FOUND
+                        </td>
+                        <td th:if="${status == 'submitted'}" style="color: green; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				e-Mandate successfully
+                        </td>
+                        <td th:if="${status == 'pending'}" style="color: red; font-family: Arial,sans-serif; padding-bottom: 20px; padding-top: 25px; text-align:center; font-size:25px; font-weight:lighter">
+                       				e-Mandate is in progress, Please wait.
+                        </td>
+                    </tr>
+                    </table>
+            </td>
+          </tr>
+          
+          
+          
+		  <tr>
+					<td style="background-color:#94C120; padding:30px 20px; text-align:center;">
+					 <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+					 <tr>
+					 <td style="font-size:24px; text-align:center; color:#fff; font-family: Arial,sans-serif;">
+					 Contact Us:
+					 </td>
+					 
+					 </tr>
+					 </table>
+					  <table border="0" cellpadding="0" cellspacing="0" height="100%" width="100%">
+					 <tr>
+					 <td style="text-align:center; padding-right:15px; padding-top:30px;">
+					 
+					  <img class="" alt="Monexo" border="0" th:src="@{/img/phone-call.png}" width="28" height="auto" style=" width: 28px; height: auto; margin:auto; vertical-align:middle; padding-right:10px;" />
+					   <a href="#" style="text-decoration:none; color:#000;">
+					 <span style="background-color:#fff; border-radius:30px; padding:8px 15px; font-family: Arial,sans-serif; font-size:16px; ">7358499666</span>
+					 </a>
+					 </td>
+					 </tr>
+					 
+					 <tr>
+					 <td style="text-align:center; padding-right:15px; padding-top:15px;">
+					  <img class="" alt="Monexo" border="0" th:src="@{/img/envelope.png}" width="28" height="auto" style=" width: 28px; height: auto; margin:auto; vertical-align:middle; padding-right:10px;" />
+					 <a href="#" style="text-decoration:none; color:#fff;">
+					 <span style="border:solid 1px #fff; border-radius:30px; padding:8px 15px; font-family: Arial,sans-serif; font-size:16px; ">contact@monexo.co</span></a>
+					 </td>	
+
+					 </tr>
+					 
+					 </table>
+					 
+					
+					
+					
+					</td>
+					
+					
+					</tr>
+	
+		
+		  
+		  
+		  
+		  
+		  </table>
+		  </td>
+		  </tr>
+		  
+		  
+		  
+		  
+		  
+		  
+		   
+		   
+		   
+		   
+		   
+		   </table>
+		   </td>
+		   </tr>
+		   </table>
+
+
+   
+</body></html>
+
+		   
+		   

@@ -1,0 +1,736 @@
+spring:
+  profiles:
+    active: "dev"
+  main:
+    banner-mode: "off"
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  mail:
+    host: smtp.office365.com
+    port: 587
+    username: donotreply@monexo.co
+    password: Marshal@2021!
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+server:
+  servlet:
+    context-path: /api/v1/
+#  port: 443
+
+logging:
+  level:
+   com.monexo.proxy: DEBUG
+   
+feign.client.config.sf-token.loggerLevel : full  
+  
+netcore:
+  sms:
+    feedid: 360110
+    username: 9841048258
+    password: Z$@p@2023****
+    senderid: MONEXO
+    
+cloud:
+   aws:
+     protocol: https://s3
+     awsdomain: amazonaws.com
+     credentials:
+       secret-key: BaVRI9p4p/dgaB/OElW1547DOoIGJxXU6vJyvYWU
+       access-key: AKIAWXV673PPDU7URTYJ
+     application:
+       bucket:
+         name: monexo-new-staging
+     region:
+       static: ap-south-1
+     stack:
+       auto: 'false'
+     folder:
+        sip-nach: nachResponse
+
+jwt:
+  secret: javainuse
+  
+t-c:
+  cid-replace-able-constant: CID-#-#-#
+  customer-name-replace-able-constant: Name-#-#-#
+  customer-email-replace-able-constant: Email-#-#-#
+  customer-mobile-replace-able-constant: Mobile-#-#-#
+  app-date-time-replace-able-constant: App-#-#-#
+  ip-address-replace-able-constant: Ip-#-#-#
+  approval-date-time-replace-able-constant: App-#-#-#
+  pan-replace-able-constant: Pan-#-#-#
+  source-file: /home/ec2-user/T_AND_C_Customers_Doc/source/T_C_Document_CID.pdf
+  source-file-docx-1: /home/ec2-user/T_AND_C_Customers_Doc/source/Lender-Terms and Conditions.docx
+  source-file-docx-2: /home/ec2-user/T_AND_C_Customers_Doc/source/MFPL_USER_TERMS_APR22.docx
+  source-file-docx-3: /home/ec2-user/T_AND_C_Customers_Doc/source/Partner_AgreeMent_conditions_v2.docx
+  destination-path: /home/ec2-user/T_AND_C_Customers_Doc/dstination/
+  mon-rep-path: /home/ec2-user/reports/monthly/
+  daily-rep-path: /home/ec2-user/reports/daily/ 
+  survey-rep-path: /home/ec2-user/reports/daily/surveyreport/
+  #E:/notepad++/survey_report/
+  
+serverDown:  
+  mail:
+    to: "reshinharish@gmail.com,ganesh@monexo.co" 
+      #"pandian@monexo.co,vc@monexo.co,ganesh@monexo.co"  
+    
+---
+# -------------------------------------------Development Env-----------------------------------
+spring:
+  profiles: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/monexo?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: Itachi@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+salesforce:
+  token:
+    refresh_token: 5Aep861Mj5BZXG.4fsTIZRqK4RzkIAeWnD0ew.J1zSkhveHPKLAdSqba5kjAdW6ia6plX1Pdmc4WddL1D1dia9j
+    grant_type: refresh_token
+    client_id: 3MVG9W9vk6TO04vbgMIOQew.9uqEJcJfQBcDbUWyjXcOb1XDp5eW7Wn.8Dx9.MUZMzqOjLVr26OzCTn1uSGk4
+    client_secret: C5D30A245E43AA90A5EB3F9B862F1CCCF1333ED23A91966CA147FF0BB3C7CA86
+    grant_password_type: password
+    username: api.uat@fcmfpl.com
+    password: Welcome@1234RhO2ncdgYODaF2EgY27o3suh
+    client_id_password: 3MVG9W9vk6TO04vbgMIOQew.9uqEJcJfQBcDbUWyjXcOb1XDp5eW7Wn.8Dx9.MUZMzqOjLVr26OzCTn1uSGk4
+    client_secret_password: C5D30A245E43AA90A5EB3F9B862F1CCCF1333ED23A91966CA147FF0BB3C7CA86
+  apiurl:                      
+    auto_invest_push_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/AutoInvest
+    mip_auto_invest_update_push_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/updateInvest/
+    bank_nominee_push_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/BankNominee
+    authorised_signatory_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/AuthorisedSignatory
+    adhar_update_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/AdharUpdate/*
+    mip_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ Rest_MIP
+    email-verify: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_EmailVerify
+    sip_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/RestSIP
+    cheque_upload_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ RestCheckUpload
+    bank_details_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ REST_Bank
+    listOf_customerIds_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ getCustomerDetails
+    residence_address_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ ResidenceAddress
+    office_address_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ OfficeAddress
+    fundtransfer_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com//services/apexrest/FundTransfer/*
+    get_fundTrasfer_data: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Marketplace
+    penny_drop_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ REST_Bank /*
+    get_SecondaryMarketplace_data: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_SecondaryMarketplace
+    primary_market_loan_detail: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/primeryMarketLoansDetail
+    market_loan_checkOut: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/MarketLoanCheckOut/*
+    secondery_marketplace_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_SecondaryMarketplace
+    redimption_loan_amount: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/RedimptionLoanAmount
+    secondary_market_loan : https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/SecondaryMarketLoanCheckOut/*
+    rest_secondary_market_placeDetails : https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_SecondaryMarketPlaceDetails
+    primary_market_loan : https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/primeryMarketLoans
+    update_Redimpition_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com//services/apexrest/RedimptionSubmit/*
+    statement: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/getStatement
+    partnerStatement: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/getPartnerStatement
+    update_profile_url: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/updateProfile
+    withdrawal_url: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_Withdrawal/
+    flyyUrl: https://stage-partner-api.theflyy.com/v2/68946ae3ce3f0c438a0e/user_event
+    flyyUserTokenUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/user_token
+    addusersegmentUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user
+    removeusersegmentUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user
+    partnerclientUrl: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_Refferrers/
+    partnerReferUpdateUrl: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_UpdatePartner/
+    dashboardSummaryUrl: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/DashboardSummary/
+    flyyOfferUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/partner_offers_sh
+    partnerBusinessIncrease: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_Increase/
+    appsFlyerUrl: https://api2.appsflyer.com/inappevent/appid
+    flyySegmentUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/add_segment
+    flyyGetSegmentbyUser: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/user_segments
+#    nonOrganicAFInAppEvent: https://hq.appsflyer.com/export/appId/in_app_events_report/v5?
+    nonOrganicAFInAppEvent: https://hq1.appsflyer.com/api/raw-data/export/app/appId/in_app_events_report/v5
+    portfolioDetails: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_PortfolioDetails/cid
+    portfolioRiskDetails: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_Portfolio_RiskDetails/cid
+    monthlyInvesterReport: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_WealthyReport?customerId=cid
+    sipToggleSFUpdate: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/updateSIP/
+      
+karza:
+  key: cmvhvo96y7BkPhP
+cashfree:
+  clientId: 111657f9bcc07e9362d643a838756111
+  clientsecret: 62e5a79133bb122e92f5bd59ebaf9a3d3bac5d2a
+  notify-url: https://uat-lender.monexo.co/monexo-service-v1/v2/webhookendpoint3
+  order-url: https://sandbox.cashfree.com/pg/orders
+  bank-verify: https://payout-api.cashfree.com/payout/v1.2/validation/bankDetails
+  authorize: https://payout-api.cashfree.com/payout/v1/authorize
+  verify:
+     clientId: CF161041CLOSG8H072QE95Q0542G
+     clientsecret: cfsk_ma_prod_bcc7254a5854aa68064b49b534e01253_7823acdc
+
+app:
+  feign:
+    config:
+      pan-name: karza-pan-validate
+      pan-url: https://api.karza.in
+      hyperverge-pan-url : http://borrowerapi.monexo.co:8000/verify_pan
+      netcore-name: netcore-sms-otp
+      netcore-url: http://bulkpush.mytoday.com/BulkSms/SingleMsgApi
+      sf-token-url: https://test.salesforce.com/services/oauth2/token
+      sf-cid-url: https://monexofin--fmonexoind.sandbox.my.salesforce.com
+      penny-drop-url: https://ESBUAT1RTN0140.idfcbank.com:7552/monexo/executeTransaction
+      hyperverse_token_url:  https://auth.hyperverge.co/login
+      cashfree-url: https://sandbox.cashfree.com/pg
+      
+sip:
+  url:
+    create: https://api-test.lotuspay.com/v1/sources
+    redirect:
+      return-url: https://uat-lender.monexo.co/monexo-service-v1/sip-txn/
+  request:
+    attribute:
+      type: nach_debit
+      debtor_account_type: other
+      frequency: MNTH
+      category_code: U099
+      creditor_agent_code: IDFB
+      debtor_agent_code: ICIC
+      creditor_utility_code: NACH99000000001234
+      variant: emandate_api
+  basic-auth:
+    username:
+      key: sk_test_5BKHwV9QOebco8JmER74NV4o
+      web-hook-key: whk_@SupR`gqvNt_
+      
+            
+penny-drop:   
+  key: OYzZGxRdOdQpYgWaRxJSmXOSKYMTxSVh 
+  url: https://api.idfcfirstbank.com/monexo/executeTransaction?apikey=MONEXO_Partner
+  api-key: MONEXO_Partner
+  cer-path: /home/ec2-user/ssl/penydrop_cer/IDFC_PROD.cer
+  pfx-path: /home/ec2-user/ssl/idfc_prodd.pfx
+  pfx-password: changeit
+  client-code: MFPL1
+
+t-c:
+  cid-replace-able-constant: CID-#-#-#-Value
+  customer-name-replace-able-constant: Customer-#-#-#-Name
+  customer-email-replace-able-constant: Customer-#-#-#-Eamil
+  customer-mobile-replace-able-constant: Customer-#-#-#-Mobile
+  app-date-time-replace-able-constant: App-#-#-#-#Time
+  ip-address-replace-able-constant: App-#-#-#-#IP-Add
+  approval-date-time-replace-able-constant: Approval-#-#-#-#Time
+  pan-replace-able-constant: Pan-#-#-#-#Val
+  source-file: /home/ec2-user/T_AND_C_Customers_Doc/source/T_C_Document_CID.pdf
+  destination-path: /home/ec2-user/T_AND_C_Customers_Doc/dstination/
+  mon-rep-path: /home/ec2-user/reports/montly/
+  daily-rep-path: /home/ec2-user/reports/daily/
+  sip-rep-path: /home/ec2-user/reports/sipreport
+  
+template:
+  img:
+    verify:
+      g-play: https://uat-lender.monexo.co/monexo-service-v1/img/g-play.png
+      i-play: https://uat-lender.monexo.co/monexo-service-v1/img/i-play.png
+      monexo-logo: https://uat-lender.monexo.co/monexo-service-v1/img/monexo-logo.png 
+      correct: https://uat-lender.monexo.co/monexo-service-v1/img/correct.png
+      envelope: https://uat-lender.monexo.co/monexo-service-v1/img/envelope.png
+      monexo-logo-for-tc: https://uat-lender.monexo.co/monexo-service-v1/img/monexo-logo-for-tc.png
+      monexo-logo-partner: https://uat-lender.monexo.co/monexo-service-v1/img/monexo-logo-partner.png
+      phone-call: https://uat-lender.monexo.co/monexo-service-v1/img/phone-call.png
+      twitter: https://uat-lender.monexo.co/monexo-service-v1/img/twitter.png
+      instagram: https://uat-lender.monexo.co/monexo-service-v1/img/instagram.png
+      linkedin: https://uat-lender.monexo.co/monexo-service-v1/img/linkedin.png
+      facebook: https://uat-lender.monexo.co/monexo-service-v1/img/facebook.png
+         
+      redirect_view: https://uat-lender.monexo.co/monexo-service-v1/redirectView
+    
+cash-free-return-url: https://uat-lender.monexo.co/monexo-service-v1/txn/?order_id={order_id}
+verify-email-url: https://uat-lender.monexo.co/monexo-service-v1/activeAccount/ 
+
+flyy: 
+  partner-key: DlKkmPzxi9fRTADcDNHwKlYrF6p4rvaBzEDGYedK
+  
+bank-natch:
+    chk_natch_url: https://api-test.lotuspay.com/v1/nach_banks/bankCode
+    natch_key: c2tfdGVzdF8uLi46
+   
+upi:
+  bankIntial: IDF
+  merchantIdentifier: MF
+  frmId: SFD
+  virAdd: monexouat1@idfcacq
+  terminalID: 169551
+  mobileNo: 8554974744
+  merchantID: 16955
+  url: https://apiext.uat.idfcfirstbank.com/
+  username: 0fefb49d-d066-40d7-897e-dbab05b24d18
+  password: ZNb.PixP4krRHhPF~i~fX1pbWN
+  payeeAddr: monexouat1@idfcacq
+  payeeAccNo: 21487395156
+  mandateRemarks: IDFC FIRST Bank Mandate
+   
+   
+authtwo:
+  client_id: 0fefb49d-d066-40d7-897e-dbab05b24d18
+  kid: 46Qq2sSaltJyWmasKwSnJiuR9j8y0QvDwVeRUAiX8hs_monexo1
+  scope: emandate-executeEmandate emandate-createEmandate emandate-merchantCheckTxnStatus emandate-validateVPA emandate-merchantPreDebitNotification
+  token_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  assertion_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  auth_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  secretHexKey: 88616d706c65496466634145536b6544
+  
+upiurl:
+    vmURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/validateVPA
+    cmURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/createEmandate
+    exmURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/executeEmandate
+    chkStatusURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/merchantCheckTxnStatus
+    preDebitNotiURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/merchantPreDebitNotification
+
+nominatim:
+    reverseGeoCoding-url : https://nominatim.openstreetmap.org/reverse
+    
+moengage:
+      event-url: https://api-04.moengage.com/v1/event/XROVROWZJ7TSTN780494SN54_DEBUG
+      create-url: https://api-04.moengage.com/v1/customer/XROVROWZJ7TSTN780494SN54_DEBUG
+      app-id: XROVROWZJ7TSTN780494SN54_DEBUG
+      app-key: 3VkqkHXuwNLasq-vZJcSlJxZ
+      mo-auth:  XROVROWZJ7TSTN780494SN54_DEBUG:3VkqkHXuwNLasq-vZJcSlJxZ
+      
+moengage-partner:
+      event-url: https://api-04.moengage.com/v1/event/8SSR2WSPWNSDY0A46OB9NUV0_DEBUG
+      create-url: https://api-04.moengage.com/v1/customer/8SSR2WSPWNSDY0A46OB9NUV0_DEBUG
+      app-id: 8SSR2WSPWNSDY0A46OB9NUV0_DEBUG
+      app-key: 2YMZ9sfxYe40l3I0HnsqsLUS
+      mo-auth:  8SSR2WSPWNSDY0A46OB9NUV0_DEBUG:2YMZ9sfxYe40l3I0HnsqsLUS
+      
+tartan:
+      url: https://api-ext-prod.tartanhq.com/aphrodite/external/v1/verification
+      auth-url: https://api-ext-prod.tartanhq.com/aphrodite/api/auth/v1/authenticate
+      api-key: VuEgWkFdVR3Gl7U8tLnBX2jQpY3gkpBR1j1znoSX
+      username: monexo.admin
+      password: keIMv3IXJd
+---
+# -------------------------------------------QA-----------------------------------
+spring:
+  profiles: uat
+  datasource:
+    url: jdbc:mysql://35.200.188.243:3306/monexo
+    username: admin
+    password: investor-uat-2024 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+salesforce:
+  token:
+    refresh_token: 5Aep861Mj5BZXG.4fsTIZRqK4RzkIAeWnD0ew.J1zSkhveHPKLAdSqba5kjAdW6ia6plX1Pdmc4WddL1D1dia9j
+    grant_type: refresh_token
+    client_id: 3MVG9W9vk6TO04vbgMIOQew.9uqEJcJfQBcDbUWyjXcOb1XDp5eW7Wn.8Dx9.MUZMzqOjLVr26OzCTn1uSGk4
+    client_secret: C5D30A245E43AA90A5EB3F9B862F1CCCF1333ED23A91966CA147FF0BB3C7CA86
+    grant_password_type: password
+    username: api.uat@fcmfpl.com
+    password: Welcome@1234RhO2ncdgYODaF2EgY27o3suh
+    client_id_password: 3MVG9W9vk6TO04vbgMIOQew.9uqEJcJfQBcDbUWyjXcOb1XDp5eW7Wn.8Dx9.MUZMzqOjLVr26OzCTn1uSGk4
+    client_secret_password: C5D30A245E43AA90A5EB3F9B862F1CCCF1333ED23A91966CA147FF0BB3C7CA86
+  apiurl:                      
+    auto_invest_push_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/AutoInvest
+    mip_auto_invest_update_push_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/updateInvest/
+    bank_nominee_push_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/BankNominee
+    authorised_signatory_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/AuthorisedSignatory
+    adhar_update_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/AdharUpdate/*
+    mip_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ Rest_MIP
+    email-verify: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_EmailVerify
+    sip_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/RestSIP
+    cheque_upload_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ RestCheckUpload
+    bank_details_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ REST_Bank
+    listOf_customerIds_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ getCustomerDetails
+    residence_address_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ ResidenceAddress
+    office_address_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ OfficeAddress
+    fundtransfer_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com//services/apexrest/FundTransfer/*
+    get_fundTrasfer_data: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Marketplace
+    penny_drop_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/ REST_Bank /*
+    get_SecondaryMarketplace_data: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_SecondaryMarketplace
+    primary_market_loan_detail: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/primeryMarketLoansDetail
+    market_loan_checkOut: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/MarketLoanCheckOut/*
+    secondery_marketplace_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_SecondaryMarketplace
+    redimption_loan_amount: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/RedimptionLoanAmount
+    secondary_market_loan : https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/SecondaryMarketLoanCheckOut/*
+    rest_secondary_market_placeDetails : https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_SecondaryMarketPlaceDetails
+    primary_market_loan : https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/primeryMarketLoans
+    update_Redimpition_endpoint: https://monexofin--fmonexoind.sandbox.my.salesforce.com//services/apexrest/RedimptionSubmit/*
+    statement: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/getStatement
+    partnerStatement: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/getPartnerStatement
+    update_profile_url: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/updateProfile
+    withdrawal_url: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/Rest_Withdrawal/
+    flyyUrl: https://stage-partner-api.theflyy.com/v2/68946ae3ce3f0c438a0e/user_event
+    flyyUserTokenUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/user_token
+    addusersegmentUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user
+    removeusersegmentUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user
+    partnerclientUrl: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_Refferrers/
+    partnerReferUpdateUrl: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_UpdatePartner/
+    dashboardSummaryUrl: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/DashboardSummary/
+    flyyOfferUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/partner_offers_sh
+    partnerBusinessIncrease: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_Increase/
+    appsFlyerUrl: https://api2.appsflyer.com/inappevent/appid
+    flyySegmentUrl: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/add_segment
+    flyyGetSegmentbyUser: https://stage-partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user/ext-user-id/user_segments
+#    nonOrganicAFInAppEvent: https://hq.appsflyer.com/export/appId/in_app_events_report/v5?
+    nonOrganicAFInAppEvent: https://hq1.appsflyer.com/api/raw-data/export/app/appId/in_app_events_report/v5
+    portfolioDetails: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_PortfolioDetails/cid
+    portfolioRiskDetails: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_Portfolio_RiskDetails/cid
+    monthlyInvesterReport: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/REST_WealthyReport?customerId=cid
+    sipToggleSFUpdate: https://monexofin--fmonexoind.sandbox.my.salesforce.com/services/apexrest/updateSIP/
+      
+karza:
+  key: cmvhvo96y7BkPhP
+cashfree:
+  clientId: 111657f9bcc07e9362d643a838756111
+  clientsecret: 62e5a79133bb122e92f5bd59ebaf9a3d3bac5d2a
+  notify-url: https://uat-lender.monexo.co/monexo-service-v1/v2/webhookendpoint3
+  order-url: https://sandbox.cashfree.com/pg/orders
+  bank-verify: https://payout-api.cashfree.com/payout/v1.2/validation/bankDetails
+  authorize: https://payout-api.cashfree.com/payout/v1/authorize
+  verify:
+     clientId: CF161041CLOSG8H072QE95Q0542G
+     clientsecret: cfsk_ma_prod_bcc7254a5854aa68064b49b534e01253_7823acdc
+#   PROD cashfree client
+#      clientId: CF161041CLOSG8H072QE95Q0542G
+#      clientsecret: cfsk_ma_prod_bcc7254a5854aa68064b49b534e01253_7823acdc
+        # uat cashfree client
+        
+
+#cashfree:
+#  clientId: 161041d78710e6337770691735140161
+#  clientsecret: e540937c4acc2de6a882821e56bc971a0f934841
+#  notify-url: https://investor.monexo.co/monexo-service-v1/webhookendpoint3
+#  order-url: https://api.cashfree.com/pg/orders
+
+app:
+  feign:
+    config:
+      pan-name: karza-pan-validate
+      pan-url: https://api.karza.in
+      hyperverge-pan-url : http://borrowerapi.monexo.co:8000/verify_pan
+      netcore-name: netcore-sms-otp
+      netcore-url: http://bulkpush.mytoday.com/BulkSms/SingleMsgApi
+      sf-token-url: https://test.salesforce.com/services/oauth2/token
+      sf-cid-url: https://monexofin--fmonexoind.sandbox.my.salesforce.com
+      penny-drop-url: https://ESBUAT1RTN0140.idfcbank.com:7552/monexo/executeTransaction
+      hyperverse_token_url:  https://auth.hyperverge.co/login
+      cashfree-url: https://sandbox.cashfree.com/pg
+      
+sip:
+  url:
+    create: https://api-test.lotuspay.com/v1/sources
+    redirect:
+      return-url: https://uat-lender.monexo.co/monexo-service-v1/sip-txn/
+  request:
+    attribute:
+      type: nach_debit
+      debtor_account_type: other
+      frequency: MNTH
+      category_code: U099
+      creditor_agent_code: IDFB
+      debtor_agent_code: ICIC
+      creditor_utility_code: NACH99000000001234
+      variant: emandate_api
+  basic-auth:
+    username:
+      key: sk_test_5BKHwV9QOebco8JmER74NV4o
+      web-hook-key: whk_@SupR`gqvNt_
+      
+            
+penny-drop:   
+  key: OYzZGxRdOdQpYgWaRxJSmXOSKYMTxSVh 
+  url: https://api.idfcfirstbank.com/monexo/executeTransaction?apikey=MONEXO_Partner
+  api-key: MONEXO_Partner
+  cer-path: /home/ec2-user/ssl/penydrop_cer/IDFC_PROD.cer
+  pfx-path: /home/ec2-user/ssl/idfc_prodd.pfx
+  pfx-password: changeit
+  client-code: MFPL1
+
+t-c:
+  cid-replace-able-constant: CID-#-#-#-Value
+  customer-name-replace-able-constant: Customer-#-#-#-Name
+  customer-email-replace-able-constant: Customer-#-#-#-Eamil
+  customer-mobile-replace-able-constant: Customer-#-#-#-Mobile
+  app-date-time-replace-able-constant: App-#-#-#-#Time
+  ip-address-replace-able-constant: App-#-#-#-#IP-Add
+  approval-date-time-replace-able-constant: Approval-#-#-#-#Time
+  pan-replace-able-constant: Pan-#-#-#-#Val
+  source-file: /home/ec2-user/T_AND_C_Customers_Doc/source/T_C_Document_CID.pdf
+  destination-path: /home/ec2-user/T_AND_C_Customers_Doc/dstination/
+  mon-rep-path: /home/ec2-user/reports/montly/
+  daily-rep-path: /home/ec2-user/reports/daily/
+  sip-rep-path: /home/ec2-user/reports/sipreport
+  
+template:
+  img:
+    verify:
+      g-play: https://uat-lender.monexo.co/monexo-service-v1/img/g-play.png
+      i-play: https://uat-lender.monexo.co/monexo-service-v1/img/i-play.png
+      monexo-logo: https://uat-lender.monexo.co/monexo-service-v1/img/monexo-logo.png 
+      correct: https://uat-lender.monexo.co/monexo-service-v1/img/correct.png
+      envelope: https://uat-lender.monexo.co/monexo-service-v1/img/envelope.png
+      monexo-logo-for-tc: https://uat-lender.monexo.co/monexo-service-v1/img/monexo-logo-for-tc.png
+      monexo-logo-partner: https://uat-lender.monexo.co/monexo-service-v1/img/monexo-logo-partner.png
+      phone-call: https://uat-lender.monexo.co/monexo-service-v1/img/phone-call.png
+      twitter: https://uat-lender.monexo.co/monexo-service-v1/img/twitter.png
+      instagram: https://uat-lender.monexo.co/monexo-service-v1/img/instagram.png
+      linkedin: https://uat-lender.monexo.co/monexo-service-v1/img/linkedin.png
+      facebook: https://uat-lender.monexo.co/monexo-service-v1/img/facebook.png
+         
+      redirect_view: https://uat-lender.monexo.co/monexo-service-v1/redirectView
+    
+cash-free-return-url: https://uat-lender.monexo.co/monexo-service-v1/txn/?order_id={order_id}
+verify-email-url: https://uat-lender.monexo.co/monexo-service-v1/activeAccount/ 
+
+flyy: 
+  partner-key: DlKkmPzxi9fRTADcDNHwKlYrF6p4rvaBzEDGYedK
+  
+bank-natch:
+    chk_natch_url: https://api-test.lotuspay.com/v1/nach_banks/bankCode
+    natch_key: c2tfdGVzdF8uLi46
+   
+upi:
+  bankIntial: IDF
+  merchantIdentifier: MF
+  frmId: SFD
+  virAdd: monexouat1@idfcacq
+  terminalID: 169551
+  mobileNo: 8554974744
+  merchantID: 16955
+  url: https://apiext.uat.idfcfirstbank.com/
+  username: 0fefb49d-d066-40d7-897e-dbab05b24d18
+  password: ZNb.PixP4krRHhPF~i~fX1pbWN
+  payeeAddr: monexouat1@idfcacq
+  payeeAccNo: 21487395156
+  mandateRemarks: IDFC FIRST Bank Mandate
+   
+   
+authtwo:
+  client_id: 0fefb49d-d066-40d7-897e-dbab05b24d18
+  kid: 46Qq2sSaltJyWmasKwSnJiuR9j8y0QvDwVeRUAiX8hs_monexo1
+  scope: emandate-executeEmandate emandate-createEmandate emandate-merchantCheckTxnStatus emandate-validateVPA emandate-merchantPreDebitNotification
+  token_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  assertion_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  auth_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  secretHexKey: 88616d706c65496466634145536b6544
+  
+upiurl:
+    vmURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/validateVPA
+    cmURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/createEmandate
+    exmURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/executeEmandate
+    chkStatusURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/merchantCheckTxnStatus
+    preDebitNotiURL: https://apiext.uat.idfcfirstbank.com/emandates/v1/merchantPreDebitNotification
+
+nominatim:
+    reverseGeoCoding-url : https://nominatim.openstreetmap.org/reverse
+    
+moengage:
+      event-url: https://api-04.moengage.com/v1/event/XROVROWZJ7TSTN780494SN54_DEBUG
+      create-url: https://api-04.moengage.com/v1/customer/XROVROWZJ7TSTN780494SN54_DEBUG
+      app-id: XROVROWZJ7TSTN780494SN54_DEBUG
+      app-key: 3VkqkHXuwNLasq-vZJcSlJxZ
+      mo-auth:  XROVROWZJ7TSTN780494SN54_DEBUG:3VkqkHXuwNLasq-vZJcSlJxZ
+      
+moengage-partner:
+      event-url: https://api-04.moengage.com/v1/event/8SSR2WSPWNSDY0A46OB9NUV0_DEBUG
+      create-url: https://api-04.moengage.com/v1/customer/8SSR2WSPWNSDY0A46OB9NUV0_DEBUG
+      app-id: 8SSR2WSPWNSDY0A46OB9NUV0_DEBUG
+      app-key: 2YMZ9sfxYe40l3I0HnsqsLUS
+      mo-auth:  8SSR2WSPWNSDY0A46OB9NUV0_DEBUG:2YMZ9sfxYe40l3I0HnsqsLUS
+      
+tartan:
+      url: https://api-ext-prod.tartanhq.com/aphrodite/external/v1/verification
+      auth-url: https://api-ext-prod.tartanhq.com/aphrodite/api/auth/v1/authenticate
+      api-key: VuEgWkFdVR3Gl7U8tLnBX2jQpY3gkpBR1j1znoSX
+      username: monexo.admin
+      password: keIMv3IXJd
+---
+# -------------------------------------------Prod Env investor.monexo.co-----------------------------------
+spring:
+  profiles: prod
+  datasource:
+    url: jdbc:mysql://localhost:3306/monexo
+    username: root
+    password: Fit$Tor!82!24
+#    url: jdbc:mysql://10.0.1.90:3306/monexo?createDatabaseIfNotExist=true
+#    username: monexo
+#    password: monexo@123
+    driver-class-name: com.mysql.cj.jdbc.Driver  
+
+salesforce:
+  token:
+#    username: api.prod@monexoindia.com
+    refresh_token: 5Aep861TSESvWeug_zdFXflptetZeuOmNBCQP49RbYIdHPCcJr13CpU35WMUY7QhXNv0V40kf6BrHvF67xMM15x
+    grant_type: refresh_token
+    client_id: 3MVG9ZL0ppGP5UrDdmxaa88GLLxbe8WfndKVi4TYnQOKw.HUREDwZbzSOL6YrmT8PVu34U.PxoKnf6nshmez.
+    client_secret: 723BDB35FE2CF2101726262672C0A554541C82E359C3F224569E15D65E551594
+    grant_password_type: password
+    username: api.prod@monexoindia.com
+    password: P2pzapp20@3onvKQIrvQCEeP9ij2kZoFphUy
+    client_id_password: 3MVG9ZL0ppGP5UrDdmxaa88GLLxbe8WfndKVi4TYnQOKw.HUREDwZbzSOL6YrmT8PVu34U.PxoKnf6nshmez.
+    client_secret_password: 723BDB35FE2CF2101726262672C0A554541C82E359C3F224569E15D65E551594 
+  apiurl:
+    auto_invest_push_endpoint: https://monexofin.my.salesforce.com/services/apexrest/AutoInvest
+    mip_auto_invest_update_push_endpoint: https://monexofin.my.salesforce.com/services/apexrest/updateInvest/
+    bank_nominee_push_endpoint: https://monexofin.my.salesforce.com/services/apexrest/BankNominee
+    authorised_signatory_endpoint: https://monexofin.my.salesforce.com/services/apexrest/AuthorisedSignatory
+    adhar_update_endpoint: https://monexofin.my.salesforce.com/services/apexrest/AdharUpdate/*
+    mip_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ Rest_MIP
+    email-verify: https://monexofin.my.salesforce.com/services/apexrest/Rest_EmailVerify
+    sip_endpoint: https://monexofin.my.salesforce.com/services/apexrest/RestSIP
+    cheque_upload_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ RestCheckUpload
+    bank_details_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ REST_Bank
+    listOf_customerIds_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ getCustomerDetails
+    residence_address_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ ResidenceAddress
+    office_address_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ OfficeAddress
+    fundtransfer_endpoint: https://monexofin.my.salesforce.com//services/apexrest/FundTransfer/*
+    get_fundTrasfer_data: https://monexofin.my.salesforce.com/services/apexrest/Marketplace
+    penny_drop_endpoint: https://monexofin.my.salesforce.com/services/apexrest/ REST_Bank /*
+    get_SecondaryMarketplace_data: https://monexofin.my.salesforce.com/services/apexrest/Rest_SecondaryMarketplace
+    primary_market_loan_detail: https://monexofin.my.salesforce.com/services/apexrest/primeryMarketLoansDetail
+    market_loan_checkOut: https://monexofin.my.salesforce.com/services/apexrest/MarketLoanCheckOut/*
+    secondery_marketplace_endpoint: https://monexofin.my.salesforce.com/services/apexrest/Rest_SecondaryMarketplace
+    redimption_loan_amount: https://monexofin.my.salesforce.com/services/apexrest/RedimptionLoanAmount
+    secondary_market_loan : https://monexofin.my.salesforce.com/services/apexrest/SecondaryMarketLoanCheckOut/*
+    rest_secondary_market_placeDetails : https://monexofin.my.salesforce.com/services/apexrest/Rest_SecondaryMarketPlaceDetails
+    primary_market_loan : https://monexofin.my.salesforce.com/services/apexrest/primeryMarketLoans
+    update_Redimpition_endpoint: https://monexofin.my.salesforce.com//services/apexrest/RedimptionSubmit/*
+    statement: https://monexofin.my.salesforce.com/services/apexrest/getStatement
+    partnerStatement: https://monexofin.my.salesforce.com/services/apexrest/getPartnerStatement
+    update_profile_url: https://monexofin.my.salesforce.com/services/apexrest/updateProfile
+    withdrawal_url: https://monexofin.my.salesforce.com/services/apexrest/Rest_Withdrawal/
+#    flyyUrl: https://partner-api.theflyy.com/v2/68946ae3ce3f0c438a0e/user_event
+    flyyUrl: https://partner-api.theflyy.com/v2/b87e57052869425fc249/user_event
+    flyyUserTokenUrl: https://partner-api.theflyy.com/v1/b87e57052869425fc249/user/ext-user-id/user_token
+    addusersegmentUrl: https://partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user
+    removeusersegmentUrl: https://partner-api.theflyy.com/v1/68946ae3ce3f0c438a0e/user
+    partnerclientUrl: https://monexofin.my.salesforce.com/services/apexrest/REST_Refferrers/
+    partnerReferUpdateUrl: https://monexofin.my.salesforce.com/services/apexrest/REST_UpdatePartner/
+    dashboardSummaryUrl: https://monexofin.my.salesforce.com/services/apexrest/DashboardSummary/
+    flyyOfferUrl: https://partner-api.theflyy.com/v1/b87e57052869425fc249/user/ext-user-id/partner_offers_sh
+    partnerBusinessIncrease: https://monexofin.my.salesforce.com/services/apexrest/REST_Increase/
+    appsFlyerUrl: https://api2.appsflyer.com/inappevent/appid
+    flyySegmentUrl: https://partner-api.theflyy.com/v1/b87e57052869425fc249/user/ext-user-id/add_segment
+    flyyGetSegmentbyUser: https://partner-api.theflyy.com/v1/b87e57052869425fc249/user/ext-user-id/user_segments
+    nonOrganicAFInAppEvent: https://hq1.appsflyer.com/api/raw-data/export/app/appId/in_app_events_report/v5?
+    portfolioDetails: https://monexofin.my.salesforce.com/services/apexrest/REST_PortfolioDetails/cid
+    portfolioRiskDetails: https://monexofin.my.salesforce.com/services/apexrest/REST_Portfolio_RiskDetails/cid
+    monthlyInvesterReport: https://monexofin.my.salesforce.com/services/apexrest/REST_WealthyReport?customerId=cid
+    sipToggleSFUpdate: https://monexofin.my.salesforce.com/services/apexrest/updateSIP/
+
+karza:
+  key: cmvhvo96y7BkPhP
+cashfree:
+  clientId: 161041d78710e6337770691735140161
+  clientsecret: e540937c4acc2de6a882821e56bc971a0f934841
+  notify-url: https://investor.monexo.co/monexo-service-v1/v2/webhookendpoint3
+  order-url: https://api.cashfree.com/pg/orders
+  bank-verify: https://payout-api.cashfree.com/payout/v1.2/validation/bankDetails
+  authorize: https://payout-api.cashfree.com/payout/v1/authorize
+  verify:
+     clientId: CF161041CLOSG8H072QE95Q0542G
+     clientsecret: cfsk_ma_prod_bcc7254a5854aa68064b49b534e01253_7823acdc
+
+app:
+  feign:
+    config:
+      pan-name: karza-pan-validate
+      pan-url: https://api.karza.in
+      hyperverge-pan-url : http://borrowerapi.monexo.co:8000/verify_pan
+      netcore-name: netcore-sms-otp
+      netcore-url: http://bulkpush.mytoday.com/BulkSms/SingleMsgApi
+      sf-token-url: https://login.salesforce.com/services/oauth2/token
+      sf-cid-url: https://monexofin.my.salesforce.com
+      penny-drop-url: https://ESBUAT1RTN0140.idfcbank.com:7552/monexo/executeTransaction
+      hyperverse_token_url:  https://auth.hyperverge.co/login
+      cashfree-url: https://sandbox.cashfree.com/pg
+      
+sip:
+  url:
+    create: https://api.lotuspay.com/v1/sources
+    redirect:
+      return-url: https://investor.monexo.co/monexo-service-v1/sip-txn/
+  request:
+    attribute:
+      type: nach_debit
+      debtor_account_type: other
+      frequency: MNTH
+      category_code: L001
+      creditor_agent_code: IDFB
+      debtor_agent_code: ICIC
+      creditor_utility_code: NACH00000000003241
+      variant: emandate_api
+  basic-auth:
+    username:
+      key: sk_live_7mxwjDCWn3pVd9ZSp417tiFN
+      web-hook-key: whk_cQt=9BW2zYrq
+          
+penny-drop:   
+  key: OYzZGxRdOdQpYgWaRxJSmXOSKYMTxSVh 
+  url: https://api.idfcfirstbank.com/monexo/executeTransaction?apikey=MONEXO_Partner
+  api-key: MONEXO_Partner
+  cer-path: /home/ec2-user/ssl/penydrop_cer/IDFC_PROD.cer
+  pfx-path: /home/ec2-user/ssl/idfc_prodd.pfx
+  pfx-password: changeit
+  client-code: MFPL1
+
+  
+template:
+  img:
+    verify:
+      g-play: https://investor.monexo.co/monexo-service-v1/img/g-play.png
+      i-play: https://investor.monexo.co/monexo-service-v1/img/i-play.png
+      monexo-logo: https://investor.monexo.co/monexo-service-v1/img/monexo-logo.png 
+      correct: https://investor.monexo.co/monexo-service-v1/img/correct.png
+      envelope: https://investor.monexo.co/monexo-service-v1/img/envelope.png
+      monexo-logo-for-tc: https://investor.monexo.co/monexo-service-v1/img/monexo-logo-for-tc.png
+      monexo-logo-partner: https://investor.monexo.co/monexo-service-v1/img/monexo-logo-partner.png
+      phone-call: https://investor.monexo.co/monexo-service-v1/img/phone-call.png 
+      redirect_view: https://investor.monexo.co/monexo-service-v1/redirectView
+    
+cash-free-return-url: https://investor.monexo.co/monexo-service-v1/txn/?order_id={order_id}
+verify-email-url: https://investor.monexo.co/monexo-service-v1/activeAccount/   
+
+flyy: 
+  partner-key: txGTpjFpOWh8M7jL7H2b6TVReOkPrrFs0zU9UFm0
+  
+bank-natch:
+    chk_natch_url: https://api.lotuspay.com/v1/nach_banks/bankCode
+    natch_key: c2tfdGVzdF8uLi46
+    
+borrowerUrl:
+  newUpiCallAPi: https://borrowerproduction.monexo.co/upi-callback
+  
+authtwo:
+  client_id: 0fefb49d-d066-40d7-897e-dbab05b24d18
+  kid: 46Qq2sSaltJyWmasKwSnJiuR9j8y0QvDwVeRUAiX8hs_monexo1
+  scope: emandate-executeEmandate emandate-createEmandate emandate-merchantCheckTxnStatus emandate-validateVPA emandate-merchantPreDebitNotification
+  token_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  assertion_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token
+  auth_url: https://app.uat-opt.idfcfirstbank.com/platform/oauth/oauth2/token 
+
+nominatim:
+    reverseGeoCoding-url : https://nominatim.openstreetmap.org/reverse
+
+moengage:
+    event-url: https://api-04.moengage.com/v1/event/XROVROWZJ7TSTN780494SN54
+    create-url: https://api-04.moengage.com/v1/customer/XROVROWZJ7TSTN780494SN54
+    app-id: XROVROWZJ7TSTN780494SN54
+    app-key: z3cg8YrclZvQiUsGtWPwkdT@
+    mo-auth:  XROVROWZJ7TSTN780494SN54:z3cg8YrclZvQiUsGtWPwkdT@     
+
+moengage-partner:
+      event-url: https://api-04.moengage.com/v1/event/8SSR2WSPWNSDY0A46OB9NUV0
+      create-url: https://api-04.moengage.com/v1/customer/8SSR2WSPWNSDY0A46OB9NUV0
+      app-id: 8SSR2WSPWNSDY0A46OB9NUV0
+      app-key: NyxUOzwbMfLc2T+CLT5Of+vw
+      mo-auth:  8SSR2WSPWNSDY0A46OB9NUV0:NyxUOzwbMfLc2T+CLT5Of+vw
+          
+tartan:
+      url: https://api-ext-prod.tartanhq.com/aphrodite/external/v1/verification
+      auth-url: https://api-ext-prod.tartanhq.com/aphrodite/api/auth/v1/authenticate
+      api-key: VuEgWkFdVR3Gl7U8tLnBX2jQpY3gkpBR1j1znoSX
+      username: monexo.admin
+      password: keIMv3IXJd 
